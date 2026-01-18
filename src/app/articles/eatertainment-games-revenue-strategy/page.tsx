@@ -27,70 +27,60 @@ export default function EatertainmentArticle() {
 
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative h-[85vh] min-h-[600px] overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="https://images.unsplash.com/photo-1545224144-b38cd309ef69?w=1600&q=80"
-            alt="People playing games at entertainment venue"
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="hero-gradient absolute inset-0" />
+      {/* Article Header */}
+      <section className="pt-12 pb-8 md:pt-16 md:pb-12">
+        <div className="mx-auto max-w-3xl px-6">
+          <Link
+            href="/articles"
+            className="inline-flex items-center gap-2 text-sm text-neutral-500 hover:text-[#059669] transition-colors mb-8"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+            </svg>
+            Back to Articles
+          </Link>
+
+          <div className="flex items-center gap-3 mb-6">
+            <span className="inline-flex items-center rounded-full bg-[#3ecf8e]/10 px-4 py-1.5 text-xs font-semibold text-[#059669]">
+              Revenue Strategy
+            </span>
+            <span className="text-sm text-neutral-400">11 min read</span>
+          </div>
+
+          <h1 className="font-[family-name:var(--font-serif)] text-3xl sm:text-4xl md:text-5xl font-semibold text-neutral-900 leading-[1.15] tracking-tight">
+            The Eatertainment Playbook
+          </h1>
+
+          <p className="mt-6 text-lg md:text-xl text-neutral-600 leading-relaxed">
+            Why Games Are Hospitality&apos;s Highest-Margin Revenue Stream
+          </p>
+
+          <div className="mt-6 flex items-center gap-4 text-sm text-neutral-400">
+            <span>Hospitality Advisor</span>
+            <span>·</span>
+            <time>January 17, 2026</time>
+          </div>
         </div>
+      </section>
 
-        <div className="relative h-full flex flex-col justify-end pb-16 md:pb-24">
-          <div className="mx-auto max-w-6xl px-6 w-full">
-            <Link
-              href="/articles"
-              className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors mb-8"
-              style={{ animation: "fade-in 0.6s ease forwards" }}
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
-              </svg>
-              Back to Articles
-            </Link>
-
-            <div
-              className="flex items-center gap-3 mb-6"
-              style={{ animation: "fade-in-up 0.6s ease forwards", animationDelay: "0.1s", opacity: 0 }}
-            >
-              <span className="inline-flex items-center rounded-full bg-[#3ecf8e] px-4 py-1.5 text-xs font-semibold text-white">
-                Revenue Strategy
-              </span>
-              <span className="text-sm text-white/70">11 min read</span>
-            </div>
-
-            <h1
-              className="font-[family-name:var(--font-serif)] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-white leading-[1.1] max-w-4xl"
-              style={{ animation: "fade-in-up 0.8s ease forwards", animationDelay: "0.2s", opacity: 0 }}
-            >
-              The Eatertainment Playbook
-            </h1>
-
-            <p
-              className="mt-4 text-xl md:text-2xl text-white/80 max-w-2xl font-[family-name:var(--font-serif)]"
-              style={{ animation: "fade-in-up 0.8s ease forwards", animationDelay: "0.3s", opacity: 0 }}
-            >
-              Why Games Are Hospitality&apos;s Highest-Margin Revenue Stream
-            </p>
-
-            <div
-              className="mt-8 flex items-center gap-4 text-sm text-white/60"
-              style={{ animation: "fade-in-up 0.8s ease forwards", animationDelay: "0.4s", opacity: 0 }}
-            >
-              <span>Hospitality Advisor</span>
-              <span>·</span>
-              <time>January 17, 2026</time>
-            </div>
+      {/* Featured Image */}
+      <section className="pb-12 md:pb-16">
+        <div className="mx-auto max-w-4xl px-6">
+          <div className="rounded-2xl overflow-hidden shadow-xl shadow-neutral-200/50">
+            <Image
+              src="https://images.unsplash.com/photo-1545224144-b38cd309ef69?w=1600&q=80"
+              alt="People playing games at entertainment venue"
+              width={1200}
+              height={675}
+              className="w-full h-auto"
+              priority
+            />
           </div>
         </div>
       </section>
 
       {/* Stats Bar */}
-      <section className="bg-neutral-900 py-12 md:py-16">
+      <section className="bg-neutral-100 py-12 md:py-16 border-y border-neutral-200">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             {[
@@ -101,12 +91,12 @@ export default function EatertainmentArticle() {
             ].map((stat, i) => (
               <div key={i} className="text-center">
                 <p
-                  className="stat-number font-[family-name:var(--font-serif)] text-3xl md:text-4xl lg:text-5xl font-semibold text-[#3ecf8e]"
+                  className="stat-number font-[family-name:var(--font-serif)] text-3xl md:text-4xl lg:text-5xl font-semibold text-[#059669]"
                   style={{ transitionDelay: `${i * 0.1}s` }}
                 >
                   {stat.value}
                 </p>
-                <p className="mt-2 text-xs md:text-sm text-neutral-400 leading-tight">{stat.label}</p>
+                <p className="mt-2 text-xs md:text-sm text-neutral-600 leading-tight">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -114,7 +104,7 @@ export default function EatertainmentArticle() {
       </section>
 
       {/* Intro Section */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-3xl px-6">
           <p className="animate-on-scroll text-xl md:text-2xl text-neutral-600 leading-relaxed font-[family-name:var(--font-serif)]">
             The eatertainment boom isn&apos;t slowing down. A third of Americans prefer venues that combine food, drinks, entertainment, and activities. And here&apos;s the number operators need to know: amusement generates <strong className="text-neutral-900">80% profit margins</strong>. That&apos;s not a typo.
@@ -124,7 +114,7 @@ export default function EatertainmentArticle() {
       </section>
 
       {/* Why Games Work */}
-      <section className="pb-20 md:pb-28">
+      <section className="pb-12 md:pb-16">
         <div className="mx-auto max-w-6xl px-6">
           <div className="animate-on-scroll">
             <p className="text-xs font-medium tracking-wider text-[#059669] uppercase">The Economics</p>
@@ -160,7 +150,7 @@ export default function EatertainmentArticle() {
       </section>
 
       {/* Competitive Socializing */}
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center max-w-2xl mx-auto">
             <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">The Movement</p>
@@ -240,15 +230,15 @@ export default function EatertainmentArticle() {
       </section>
 
       {/* Pull Quote */}
-      <section className="py-16 md:py-20 bg-neutral-900">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-4xl px-6">
           <blockquote className="animate-on-scroll">
-            <p className="font-[family-name:var(--font-serif)] text-2xl md:text-3xl lg:text-4xl text-white leading-relaxed">
+            <p className="font-[family-name:var(--font-serif)] text-2xl md:text-3xl lg:text-4xl text-neutral-900 leading-relaxed">
               &quot;Any type of experiential gaming concept can take off so long as it has an Instagrammable feature to it.&quot;
             </p>
             <footer className="mt-8 flex items-center gap-4">
               <div className="w-12 h-0.5 bg-[#3ecf8e]" />
-              <cite className="text-neutral-400 not-italic">
+              <cite className="text-neutral-500 not-italic">
                 Colliers Retail Services
               </cite>
             </footer>
@@ -257,7 +247,7 @@ export default function EatertainmentArticle() {
       </section>
 
       {/* Low Investment Options */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-3xl">
             <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">Getting Started</p>
@@ -332,14 +322,14 @@ export default function EatertainmentArticle() {
 
             {/* High Investment */}
             <div className="animate-on-scroll delay-200">
-              <div className="p-6 bg-neutral-900 text-white rounded-2xl h-full">
+              <div className="p-6 bg-[#059669] text-white rounded-2xl h-full">
                 <div className="flex items-center gap-3 mb-6">
-                  <span className="w-10 h-10 rounded-full bg-[#3ecf8e] flex items-center justify-center">
+                  <span className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
                     <span className="text-lg font-semibold text-white">$$$</span>
                   </span>
                   <div>
                     <p className="font-semibold">High Investment</p>
-                    <p className="text-sm text-neutral-400">$50,000+</p>
+                    <p className="text-sm text-white/70">$50,000+</p>
                   </div>
                 </div>
 
@@ -351,9 +341,9 @@ export default function EatertainmentArticle() {
                     { game: "Pickleball Courts", cost: "$20-50K/court", note: "Fastest growing sport" },
                     { game: "Mini Golf Course", cost: "$100K+", note: "Immersive theming" },
                   ].map((item, i) => (
-                    <div key={i} className="flex items-center justify-between p-3 bg-neutral-800 rounded-lg">
+                    <div key={i} className="flex items-center justify-between p-3 bg-white/10 rounded-lg">
                       <span className="text-sm font-medium">{item.game}</span>
-                      <span className="text-xs text-neutral-400">{item.cost}</span>
+                      <span className="text-xs text-white/70">{item.cost}</span>
                     </div>
                   ))}
                 </div>
@@ -364,7 +354,7 @@ export default function EatertainmentArticle() {
       </section>
 
       {/* Revenue Impact */}
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
             <div>
@@ -409,7 +399,7 @@ export default function EatertainmentArticle() {
       </section>
 
       {/* Consumer Preferences */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center max-w-2xl mx-auto">
             <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">Consumer Insights</p>
@@ -450,7 +440,7 @@ export default function EatertainmentArticle() {
       </section>
 
       {/* Instagram Factor */}
-      <section className="py-20 md:py-28 bg-neutral-900 text-white">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
             <div className="image-reveal rounded-2xl overflow-hidden">
@@ -464,20 +454,20 @@ export default function EatertainmentArticle() {
             </div>
 
             <div>
-              <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#3ecf8e] uppercase">The Instagram Factor</p>
-              <h2 className="animate-on-scroll mt-2 font-[family-name:var(--font-serif)] text-3xl sm:text-4xl font-semibold tracking-tight">
+              <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">The Instagram Factor</p>
+              <h2 className="animate-on-scroll mt-2 font-[family-name:var(--font-serif)] text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-900">
                 Social Media as Marketing
               </h2>
-              <p className="animate-on-scroll delay-100 mt-6 text-neutral-300 leading-relaxed">
+              <p className="animate-on-scroll delay-100 mt-6 text-neutral-600 leading-relaxed">
                 Activities look good in social media videos and photos. Many people are getting away from alcohol and looking for activities to do with friends, making games a great central focus.
               </p>
-              <p className="animate-on-scroll delay-200 mt-4 text-neutral-300 leading-relaxed">
+              <p className="animate-on-scroll delay-200 mt-4 text-neutral-600 leading-relaxed">
                 Gen Z in particular is looking for something different to do when they go out. The Instagram-friendly decor and shareable moments that competitive socializing venues create become free marketing when guests post their experiences.
               </p>
 
               <div className="animate-on-scroll delay-300 mt-8 flex flex-wrap gap-3">
                 {["Shareable Moments", "User Content", "Free Marketing", "Word of Mouth", "FOMO Effect"].map((tag, i) => (
-                  <span key={i} className="px-4 py-2 bg-neutral-800 text-sm rounded-full">
+                  <span key={i} className="px-4 py-2 bg-white border border-neutral-200 text-sm text-neutral-700 rounded-full">
                     {tag}
                   </span>
                 ))}
@@ -488,7 +478,7 @@ export default function EatertainmentArticle() {
       </section>
 
       {/* Private Events */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
             <div>
@@ -530,7 +520,7 @@ export default function EatertainmentArticle() {
       </section>
 
       {/* Action Items */}
-      <section className="py-20 md:py-28 border-t border-neutral-100">
+      <section className="py-16 md:py-20 border-t border-neutral-100">
         <div className="mx-auto max-w-3xl px-6">
           <h2 className="animate-on-scroll font-[family-name:var(--font-serif)] text-3xl sm:text-4xl font-semibold tracking-tight">
             Building Your Eatertainment Strategy
@@ -556,8 +546,8 @@ export default function EatertainmentArticle() {
             ))}
           </div>
 
-          <div className="animate-on-scroll delay-200 mt-16 p-8 bg-neutral-900 rounded-2xl text-center">
-            <p className="font-[family-name:var(--font-serif)] text-2xl md:text-3xl text-white">
+          <div className="animate-on-scroll delay-200 mt-16 p-8 bg-[#059669]/10 border border-[#059669]/20 rounded-2xl text-center">
+            <p className="font-[family-name:var(--font-serif)] text-2xl md:text-3xl text-neutral-900">
               80% margins don&apos;t lie.<br />Games are hospitality&apos;s highest-margin play.
             </p>
           </div>
@@ -608,7 +598,7 @@ export default function EatertainmentArticle() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <h2 className="font-[family-name:var(--font-serif)] text-2xl sm:text-3xl font-semibold tracking-tight">
             Ready to add games to your venue?

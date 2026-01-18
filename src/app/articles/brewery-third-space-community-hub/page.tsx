@@ -27,70 +27,60 @@ export default function BreweryThirdSpaceArticle() {
 
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative h-[85vh] min-h-[600px] overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="https://images.unsplash.com/photo-1559526324-593bc073d938?w=1600&q=80"
-            alt="Busy brewery taproom with customers"
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="hero-gradient absolute inset-0" />
+      {/* Article Header */}
+      <section className="pt-12 pb-8 md:pt-16 md:pb-12">
+        <div className="mx-auto max-w-3xl px-6">
+          <Link
+            href="/articles"
+            className="inline-flex items-center gap-2 text-sm text-neutral-500 hover:text-[#059669] transition-colors mb-8"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+            </svg>
+            Back to Articles
+          </Link>
+
+          <div className="flex items-center gap-3 mb-6">
+            <span className="inline-flex items-center rounded-full bg-[#3ecf8e]/10 px-4 py-1.5 text-xs font-semibold text-[#059669]">
+              Brewery Strategy
+            </span>
+            <span className="text-sm text-neutral-400">10 min read</span>
+          </div>
+
+          <h1 className="font-[family-name:var(--font-serif)] text-3xl sm:text-4xl md:text-5xl font-semibold text-neutral-900 leading-[1.15] tracking-tight">
+            Building the Third Space
+          </h1>
+
+          <p className="mt-6 text-lg md:text-xl text-neutral-600 leading-relaxed">
+            How Breweries Are Transforming Into Community Hubs That Drive Revenue and Loyalty
+          </p>
+
+          <div className="mt-6 flex items-center gap-4 text-sm text-neutral-400">
+            <span>Hospitality Advisor</span>
+            <span>·</span>
+            <time>January 17, 2026</time>
+          </div>
         </div>
+      </section>
 
-        <div className="relative h-full flex flex-col justify-end pb-16 md:pb-24">
-          <div className="mx-auto max-w-6xl px-6 w-full">
-            <Link
-              href="/articles"
-              className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors mb-8"
-              style={{ animation: "fade-in 0.6s ease forwards" }}
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
-              </svg>
-              Back to Articles
-            </Link>
-
-            <div
-              className="flex items-center gap-3 mb-6"
-              style={{ animation: "fade-in-up 0.6s ease forwards", animationDelay: "0.1s", opacity: 0 }}
-            >
-              <span className="inline-flex items-center rounded-full bg-[#3ecf8e] px-4 py-1.5 text-xs font-semibold text-white">
-                Brewery Strategy
-              </span>
-              <span className="text-sm text-white/70">10 min read</span>
-            </div>
-
-            <h1
-              className="font-[family-name:var(--font-serif)] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-white leading-[1.1] max-w-4xl"
-              style={{ animation: "fade-in-up 0.8s ease forwards", animationDelay: "0.2s", opacity: 0 }}
-            >
-              Building the Third Space
-            </h1>
-
-            <p
-              className="mt-4 text-xl md:text-2xl text-white/80 max-w-2xl font-[family-name:var(--font-serif)]"
-              style={{ animation: "fade-in-up 0.8s ease forwards", animationDelay: "0.3s", opacity: 0 }}
-            >
-              How Breweries Are Transforming Into Community Hubs That Drive Revenue and Loyalty
-            </p>
-
-            <div
-              className="mt-8 flex items-center gap-4 text-sm text-white/60"
-              style={{ animation: "fade-in-up 0.8s ease forwards", animationDelay: "0.4s", opacity: 0 }}
-            >
-              <span>Hospitality Advisor</span>
-              <span>·</span>
-              <time>January 17, 2026</time>
-            </div>
+      {/* Featured Image */}
+      <section className="pb-12 md:pb-16">
+        <div className="mx-auto max-w-4xl px-6">
+          <div className="rounded-2xl overflow-hidden shadow-xl shadow-neutral-200/50">
+            <Image
+              src="https://images.unsplash.com/photo-1559526324-593bc073d938?w=1600&q=80"
+              alt="Busy brewery taproom with customers"
+              width={1200}
+              height={675}
+              className="w-full h-auto"
+              priority
+            />
           </div>
         </div>
       </section>
 
       {/* Stats Bar */}
-      <section className="bg-neutral-900 py-12 md:py-16">
+      <section className="bg-neutral-100 py-12 md:py-16 border-y border-neutral-200">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             {[
@@ -101,12 +91,12 @@ export default function BreweryThirdSpaceArticle() {
             ].map((stat, i) => (
               <div key={i} className="text-center">
                 <p
-                  className="stat-number font-[family-name:var(--font-serif)] text-3xl md:text-4xl lg:text-5xl font-semibold text-[#3ecf8e]"
+                  className="stat-number font-[family-name:var(--font-serif)] text-3xl md:text-4xl lg:text-5xl font-semibold text-[#059669]"
                   style={{ transitionDelay: `${i * 0.1}s` }}
                 >
                   {stat.value}
                 </p>
-                <p className="mt-2 text-xs md:text-sm text-neutral-400 leading-tight">{stat.label}</p>
+                <p className="mt-2 text-xs md:text-sm text-neutral-600 leading-tight">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -114,7 +104,7 @@ export default function BreweryThirdSpaceArticle() {
       </section>
 
       {/* Intro Section */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-3xl px-6">
           <p className="animate-on-scroll text-xl md:text-2xl text-neutral-600 leading-relaxed font-[family-name:var(--font-serif)]">
             The craft beer segment faces headwinds—closures outpacing openings for the second consecutive year. But the breweries thriving share a common strategy: they&apos;ve stopped being just tasting rooms and started being destinations. They&apos;ve become the &quot;third space&quot;—a gathering place between home and work where community happens.
@@ -124,7 +114,7 @@ export default function BreweryThirdSpaceArticle() {
       </section>
 
       {/* The Third Space Concept */}
-      <section className="pb-20 md:pb-28">
+      <section className="pb-12 md:pb-16">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
             <div className="animate-on-scroll">
@@ -154,7 +144,7 @@ export default function BreweryThirdSpaceArticle() {
       </section>
 
       {/* Weekly Programming */}
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center max-w-2xl mx-auto">
             <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">Weekly Rituals</p>
@@ -215,7 +205,7 @@ export default function BreweryThirdSpaceArticle() {
       </section>
 
       {/* Trivia Deep Dive */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
             <div className="order-2 md:order-1 image-reveal rounded-2xl overflow-hidden">
@@ -255,15 +245,15 @@ export default function BreweryThirdSpaceArticle() {
       </section>
 
       {/* Pull Quote */}
-      <section className="py-16 md:py-20 bg-neutral-900">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-4xl px-6">
           <blockquote className="animate-on-scroll">
-            <p className="font-[family-name:var(--font-serif)] text-2xl md:text-3xl lg:text-4xl text-white leading-relaxed">
+            <p className="font-[family-name:var(--font-serif)] text-2xl md:text-3xl lg:text-4xl text-neutral-900 leading-relaxed">
               &quot;Running a brewery is about more than great beer—it&apos;s about creating memorable experiences that keep your community coming back week after week.&quot;
             </p>
             <footer className="mt-8 flex items-center gap-4">
               <div className="w-12 h-0.5 bg-[#3ecf8e]" />
-              <cite className="text-neutral-400 not-italic">
+              <cite className="text-neutral-500 not-italic">
                 Brewer Magazine
               </cite>
             </footer>
@@ -272,7 +262,7 @@ export default function BreweryThirdSpaceArticle() {
       </section>
 
       {/* Food Programs */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-3xl">
             <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">Food Strategy</p>
@@ -345,7 +335,7 @@ export default function BreweryThirdSpaceArticle() {
       </section>
 
       {/* Live Music Section */}
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
             <div>
@@ -386,7 +376,7 @@ export default function BreweryThirdSpaceArticle() {
       </section>
 
       {/* Product Mix Evolution */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center max-w-2xl mx-auto">
             <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">Product Strategy</p>
@@ -419,7 +409,7 @@ export default function BreweryThirdSpaceArticle() {
       </section>
 
       {/* Action Items */}
-      <section className="py-20 md:py-28 border-t border-neutral-100">
+      <section className="py-16 md:py-20 border-t border-neutral-100">
         <div className="mx-auto max-w-3xl px-6">
           <h2 className="animate-on-scroll font-[family-name:var(--font-serif)] text-3xl sm:text-4xl font-semibold tracking-tight">
             Building Your Third Space
@@ -445,8 +435,8 @@ export default function BreweryThirdSpaceArticle() {
             ))}
           </div>
 
-          <div className="animate-on-scroll delay-200 mt-16 p-8 bg-neutral-900 rounded-2xl text-center">
-            <p className="font-[family-name:var(--font-serif)] text-2xl md:text-3xl text-white">
+          <div className="animate-on-scroll delay-200 mt-16 p-8 bg-[#059669]/10 border border-[#059669]/20 rounded-2xl text-center">
+            <p className="font-[family-name:var(--font-serif)] text-2xl md:text-3xl text-neutral-900">
               Great beer gets them in the door.<br />Community keeps them coming back.
             </p>
           </div>
@@ -497,7 +487,7 @@ export default function BreweryThirdSpaceArticle() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <h2 className="font-[family-name:var(--font-serif)] text-2xl sm:text-3xl font-semibold tracking-tight">
             Want more hospitality insights?

@@ -27,70 +27,60 @@ export default function FoodFestivalArticle() {
 
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative h-[85vh] min-h-[600px] overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1600&q=80"
-            alt="Food festival with crowds and food stalls"
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="hero-gradient absolute inset-0" />
+      {/* Article Header */}
+      <section className="pt-12 pb-8 md:pt-16 md:pb-12">
+        <div className="mx-auto max-w-3xl px-6">
+          <Link
+            href="/articles"
+            className="inline-flex items-center gap-2 text-sm text-neutral-500 hover:text-[#059669] transition-colors mb-8"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+            </svg>
+            Back to Articles
+          </Link>
+
+          <div className="flex items-center gap-3 mb-6">
+            <span className="inline-flex items-center rounded-full bg-[#3ecf8e]/10 px-4 py-1.5 text-xs font-semibold text-[#059669]">
+              Events Strategy
+            </span>
+            <span className="text-sm text-neutral-400">13 min read</span>
+          </div>
+
+          <h1 className="font-[family-name:var(--font-serif)] text-3xl sm:text-4xl md:text-5xl font-semibold text-neutral-900 leading-[1.15] tracking-tight">
+            Food Festivals Are Big Business
+          </h1>
+
+          <p className="mt-6 text-lg md:text-xl text-neutral-600 leading-relaxed">
+            Taco Fests, Seafood Festivals, and the Revenue Model That&apos;s Creating Multi-Million Dollar Events
+          </p>
+
+          <div className="mt-6 flex items-center gap-4 text-sm text-neutral-400">
+            <span>Hospitality Advisor</span>
+            <span>·</span>
+            <time>January 17, 2026</time>
+          </div>
         </div>
+      </section>
 
-        <div className="relative h-full flex flex-col justify-end pb-16 md:pb-24">
-          <div className="mx-auto max-w-6xl px-6 w-full">
-            <Link
-              href="/articles"
-              className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors mb-8"
-              style={{ animation: "fade-in 0.6s ease forwards" }}
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
-              </svg>
-              Back to Articles
-            </Link>
-
-            <div
-              className="flex items-center gap-3 mb-6"
-              style={{ animation: "fade-in-up 0.6s ease forwards", animationDelay: "0.1s", opacity: 0 }}
-            >
-              <span className="inline-flex items-center rounded-full bg-[#3ecf8e] px-4 py-1.5 text-xs font-semibold text-white">
-                Events Strategy
-              </span>
-              <span className="text-sm text-white/70">13 min read</span>
-            </div>
-
-            <h1
-              className="font-[family-name:var(--font-serif)] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-white leading-[1.1] max-w-4xl"
-              style={{ animation: "fade-in-up 0.8s ease forwards", animationDelay: "0.2s", opacity: 0 }}
-            >
-              Food Festivals Are Big Business
-            </h1>
-
-            <p
-              className="mt-4 text-xl md:text-2xl text-white/80 max-w-2xl font-[family-name:var(--font-serif)]"
-              style={{ animation: "fade-in-up 0.8s ease forwards", animationDelay: "0.3s", opacity: 0 }}
-            >
-              Taco Fests, Seafood Festivals, and the Revenue Model That&apos;s Creating Multi-Million Dollar Events
-            </p>
-
-            <div
-              className="mt-8 flex items-center gap-4 text-sm text-white/60"
-              style={{ animation: "fade-in-up 0.8s ease forwards", animationDelay: "0.4s", opacity: 0 }}
-            >
-              <span>Hospitality Advisor</span>
-              <span>·</span>
-              <time>January 17, 2026</time>
-            </div>
+      {/* Featured Image */}
+      <section className="pb-12 md:pb-16">
+        <div className="mx-auto max-w-4xl px-6">
+          <div className="rounded-2xl overflow-hidden shadow-xl shadow-neutral-200/50">
+            <Image
+              src="/tacos-tequila-fest-quiero-mas-tacos.webp"
+              alt="Food festival with crowds and taco vendors"
+              width={1200}
+              height={675}
+              className="w-full h-auto"
+              priority
+            />
           </div>
         </div>
       </section>
 
       {/* Stats Bar */}
-      <section className="bg-neutral-900 py-12 md:py-16">
+      <section className="bg-neutral-100 py-12 md:py-16 border-y border-neutral-200">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             {[
@@ -101,12 +91,12 @@ export default function FoodFestivalArticle() {
             ].map((stat, i) => (
               <div key={i} className="text-center">
                 <p
-                  className="stat-number font-[family-name:var(--font-serif)] text-3xl md:text-4xl lg:text-5xl font-semibold text-[#3ecf8e]"
+                  className="stat-number font-[family-name:var(--font-serif)] text-3xl md:text-4xl lg:text-5xl font-semibold text-[#059669]"
                   style={{ transitionDelay: `${i * 0.1}s` }}
                 >
                   {stat.value}
                 </p>
-                <p className="mt-2 text-xs md:text-sm text-neutral-400 leading-tight">{stat.label}</p>
+                <p className="mt-2 text-xs md:text-sm text-neutral-600 leading-tight">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -114,17 +104,17 @@ export default function FoodFestivalArticle() {
       </section>
 
       {/* Intro Section */}
-      <section className="py-20 md:py-28">
+      <section className="py-12 md:py-16">
         <div className="mx-auto max-w-3xl px-6">
           <p className="animate-on-scroll text-xl md:text-2xl text-neutral-600 leading-relaxed font-[family-name:var(--font-serif)]">
             Everyone&apos;s looking for fun activities and events to go to. Food festivals have become popular events for municipalities to generate much-needed revenue—and savvy hospitality operators are building multi-million dollar businesses around taco fests, seafood festivals, wine events, and culinary celebrations.
           </p>
-          <div className="section-divider mt-12 animate-on-scroll delay-100" />
+          <div className="section-divider mt-8 animate-on-scroll delay-100" />
         </div>
       </section>
 
       {/* The Opportunity */}
-      <section className="pb-20 md:pb-28">
+      <section className="pb-16 md:pb-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="animate-on-scroll">
             <p className="text-xs font-medium tracking-wider text-[#059669] uppercase">The Opportunity</p>
@@ -160,7 +150,7 @@ export default function FoodFestivalArticle() {
       </section>
 
       {/* Festival Types */}
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center max-w-2xl mx-auto">
             <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">Festival Concepts</p>
@@ -234,7 +224,7 @@ export default function FoodFestivalArticle() {
       </section>
 
       {/* Revenue Model */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-3xl">
             <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">The Business Model</p>
@@ -296,93 +286,117 @@ export default function FoodFestivalArticle() {
       </section>
 
       {/* Ticket Pricing Strategies */}
-      <section className="py-20 md:py-28 bg-neutral-900 text-white">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center max-w-2xl mx-auto">
-            <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#3ecf8e] uppercase">Pricing Strategy</p>
-            <h2 className="animate-on-scroll mt-2 font-[family-name:var(--font-serif)] text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">
+            <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">Pricing Strategy</p>
+            <h2 className="animate-on-scroll mt-2 font-[family-name:var(--font-serif)] text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-neutral-900">
               Tokens vs. All-You-Can-Eat
             </h2>
-            <p className="animate-on-scroll delay-100 mt-6 text-lg text-neutral-400">
+            <p className="animate-on-scroll delay-100 mt-6 text-lg text-neutral-600">
               The two dominant pricing models each have distinct advantages. Choose based on your festival&apos;s scale, audience, and operational capacity.
             </p>
           </div>
 
           <div className="mt-16 grid md:grid-cols-2 gap-8">
             {/* Tokens */}
-            <div className="animate-on-scroll bg-neutral-800 rounded-2xl p-8">
+            <div className="animate-on-scroll bg-white border border-neutral-200 rounded-2xl p-8">
               <div className="flex items-center gap-3 mb-6">
-                <span className="w-12 h-12 rounded-full bg-[#3ecf8e] flex items-center justify-center text-xl">🎫</span>
+                <span className="w-12 h-12 rounded-full bg-[#3ecf8e]/10 flex items-center justify-center">
+                  <svg className="w-6 h-6 text-[#059669]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+                  </svg>
+                </span>
                 <div>
-                  <h3 className="font-[family-name:var(--font-serif)] text-xl font-semibold">Token System</h3>
-                  <p className="text-sm text-neutral-400">Pay-per-taste model</p>
+                  <h3 className="font-[family-name:var(--font-serif)] text-xl font-semibold text-neutral-900">Token System</h3>
+                  <p className="text-sm text-neutral-500">Pay-per-taste model</p>
                 </div>
               </div>
 
               <div className="space-y-4 mb-6">
                 <div className="flex items-start gap-3">
-                  <span className="text-[#3ecf8e]">✓</span>
-                  <p className="text-sm text-neutral-300">Physical tokens make transactions quick—faster than cash or cards</p>
+                  <svg className="w-4 h-4 text-[#059669] mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <p className="text-sm text-neutral-600">Physical tokens make transactions quick—faster than cash or cards</p>
                 </div>
                 <div className="flex items-start gap-3">
-                  <span className="text-[#3ecf8e]">✓</span>
-                  <p className="text-sm text-neutral-300">Pre-ordered token packages result in &quot;breakage&quot;—extra revenue from unused tokens</p>
+                  <svg className="w-4 h-4 text-[#059669] mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <p className="text-sm text-neutral-600">Pre-ordered token packages result in &quot;breakage&quot;—extra revenue from unused tokens</p>
                 </div>
                 <div className="flex items-start gap-3">
-                  <span className="text-[#3ecf8e]">✓</span>
-                  <p className="text-sm text-neutral-300">Standardizes pricing across vendors (e.g., 1 token = $1 or 1 small bite)</p>
+                  <svg className="w-4 h-4 text-[#059669] mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <p className="text-sm text-neutral-600">Standardizes pricing across vendors (e.g., 1 token = $1 or 1 small bite)</p>
                 </div>
                 <div className="flex items-start gap-3">
-                  <span className="text-[#3ecf8e]">✓</span>
-                  <p className="text-sm text-neutral-300">Naturally throttles consumption to prevent supply issues</p>
+                  <svg className="w-4 h-4 text-[#059669] mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <p className="text-sm text-neutral-600">Naturally throttles consumption to prevent supply issues</p>
                 </div>
               </div>
 
-              <div className="p-4 bg-neutral-700 rounded-xl">
-                <p className="text-sm text-neutral-300"><strong>Example:</strong> Taste of Chicago uses 14 tickets for $10, exchanged for food items</p>
+              <div className="p-4 bg-neutral-100 rounded-xl">
+                <p className="text-sm text-neutral-600"><strong className="text-neutral-900">Example:</strong> Taste of Chicago uses 14 tickets for $10, exchanged for food items</p>
               </div>
             </div>
 
             {/* All-You-Can-Eat */}
-            <div className="animate-on-scroll delay-100 bg-neutral-800 rounded-2xl p-8">
+            <div className="animate-on-scroll delay-100 bg-white border border-neutral-200 rounded-2xl p-8">
               <div className="flex items-center gap-3 mb-6">
-                <span className="w-12 h-12 rounded-full bg-[#3ecf8e] flex items-center justify-center text-xl">🍽️</span>
+                <span className="w-12 h-12 rounded-full bg-[#3ecf8e]/10 flex items-center justify-center">
+                  <svg className="w-6 h-6 text-[#059669]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                </span>
                 <div>
-                  <h3 className="font-[family-name:var(--font-serif)] text-xl font-semibold">All-You-Can-Eat</h3>
-                  <p className="text-sm text-neutral-400">Premium unlimited model</p>
+                  <h3 className="font-[family-name:var(--font-serif)] text-xl font-semibold text-neutral-900">All-You-Can-Eat</h3>
+                  <p className="text-sm text-neutral-500">Premium unlimited model</p>
                 </div>
               </div>
 
               <div className="space-y-4 mb-6">
                 <div className="flex items-start gap-3">
-                  <span className="text-[#3ecf8e]">✓</span>
-                  <p className="text-sm text-neutral-300">Higher perceived value drives premium ticket prices</p>
+                  <svg className="w-4 h-4 text-[#059669] mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <p className="text-sm text-neutral-600">Higher perceived value drives premium ticket prices</p>
                 </div>
                 <div className="flex items-start gap-3">
-                  <span className="text-[#3ecf8e]">✓</span>
-                  <p className="text-sm text-neutral-300">Simpler guest experience—no token management</p>
+                  <svg className="w-4 h-4 text-[#059669] mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <p className="text-sm text-neutral-600">Simpler guest experience—no token management</p>
                 </div>
                 <div className="flex items-start gap-3">
-                  <span className="text-yellow-400">⚠</span>
-                  <p className="text-sm text-neutral-300">Must strictly limit attendance to match supply capacity</p>
+                  <svg className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                  <p className="text-sm text-neutral-600">Must strictly limit attendance to match supply capacity</p>
                 </div>
                 <div className="flex items-start gap-3">
-                  <span className="text-yellow-400">⚠</span>
-                  <p className="text-sm text-neutral-300">Check local laws—unlimited alcohol may require extra provisions</p>
+                  <svg className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                  <p className="text-sm text-neutral-600">Check local laws—unlimited alcohol may require extra provisions</p>
                 </div>
               </div>
 
-              <div className="p-4 bg-neutral-700 rounded-xl">
-                <p className="text-sm text-neutral-300"><strong>Warning:</strong> One festival oversold unlimited tickets, ran out of beer, and faced legal issues around required food/water provisions</p>
+              <div className="p-4 bg-amber-50 border border-amber-100 rounded-xl">
+                <p className="text-sm text-neutral-600"><strong className="text-neutral-900">Warning:</strong> One festival oversold unlimited tickets, ran out of beer, and faced legal issues around required food/water provisions</p>
               </div>
             </div>
           </div>
 
           <div className="mt-12 animate-on-scroll">
-            <div className="bg-neutral-800 rounded-2xl p-8 text-center">
-              <h3 className="font-[family-name:var(--font-serif)] text-xl font-semibold mb-4">The Hybrid Approach</h3>
-              <p className="text-neutral-300 max-w-2xl mx-auto">
-                <strong className="text-white">Taste of Williamsburg</strong> bundles admission with included tastings plus purchasable tokens: &quot;$25 for 4 food tastes and 2 drink tastes.&quot; Guests feel they&apos;re getting a deal with sampling included, while additional purchases drive incremental revenue.
+            <div className="bg-[#059669]/5 border border-[#059669]/20 rounded-2xl p-8 text-center">
+              <h3 className="font-[family-name:var(--font-serif)] text-xl font-semibold mb-4 text-neutral-900">The Hybrid Approach</h3>
+              <p className="text-neutral-600 max-w-2xl mx-auto">
+                <strong className="text-neutral-900">Taste of Williamsburg</strong> bundles admission with included tastings plus purchasable tokens: &quot;$25 for 4 food tastes and 2 drink tastes.&quot; Guests feel they&apos;re getting a deal with sampling included, while additional purchases drive incremental revenue.
               </p>
             </div>
           </div>
@@ -390,7 +404,7 @@ export default function FoodFestivalArticle() {
       </section>
 
       {/* Sponsorship Deep Dive */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
             <div>
@@ -454,7 +468,7 @@ export default function FoodFestivalArticle() {
       </section>
 
       {/* Local Restaurant Partnerships */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-3xl">
             <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">Vendor Strategy</p>
@@ -528,7 +542,7 @@ export default function FoodFestivalArticle() {
       </section>
 
       {/* Vendor Success */}
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
             <div className="image-reveal rounded-2xl overflow-hidden">
@@ -571,7 +585,7 @@ export default function FoodFestivalArticle() {
       </section>
 
       {/* Action Items */}
-      <section className="py-20 md:py-28 border-t border-neutral-100">
+      <section className="py-16 md:py-20 border-t border-neutral-100">
         <div className="mx-auto max-w-3xl px-6">
           <h2 className="animate-on-scroll font-[family-name:var(--font-serif)] text-3xl sm:text-4xl font-semibold tracking-tight">
             Launching Your Food Festival
@@ -597,8 +611,8 @@ export default function FoodFestivalArticle() {
             ))}
           </div>
 
-          <div className="animate-on-scroll delay-200 mt-16 p-8 bg-neutral-900 rounded-2xl text-center">
-            <p className="font-[family-name:var(--font-serif)] text-2xl md:text-3xl text-white">
+          <div className="animate-on-scroll delay-200 mt-16 p-8 bg-[#059669]/10 border border-[#059669]/20 rounded-2xl text-center">
+            <p className="font-[family-name:var(--font-serif)] text-2xl md:text-3xl text-neutral-900">
               Food brings people together.<br />Festivals turn that into a business.
             </p>
           </div>
@@ -649,7 +663,7 @@ export default function FoodFestivalArticle() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <h2 className="font-[family-name:var(--font-serif)] text-2xl sm:text-3xl font-semibold tracking-tight">
             Planning a food festival?

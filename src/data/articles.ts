@@ -21,7 +21,7 @@ export const articles: Article[] = [
     publishedAt: "2026-01-17",
     readTime: "12 min read",
     author: "Hospitality Advisor",
-    featuredImage: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&q=80",
+    featuredImage: "https://images.unsplash.com/photo-1472653431158-6364773b2a56?w=800&q=80",
   },
   {
     slug: "brewery-third-space-community-hub",
@@ -33,7 +33,7 @@ export const articles: Article[] = [
     publishedAt: "2026-01-17",
     readTime: "10 min read",
     author: "Hospitality Advisor",
-    featuredImage: "https://images.unsplash.com/photo-1559526324-593bc073d938?w=800&q=80",
+    featuredImage: "https://images.unsplash.com/photo-1555658636-6e4a36218be7?w=800&q=80",
   },
   {
     slug: "eatertainment-games-revenue-strategy",
@@ -45,7 +45,7 @@ export const articles: Article[] = [
     publishedAt: "2026-01-17",
     readTime: "11 min read",
     author: "Hospitality Advisor",
-    featuredImage: "https://images.unsplash.com/photo-1545224144-b38cd309ef69?w=800&q=80",
+    featuredImage: "https://images.unsplash.com/photo-1511882150382-421056c89033?w=800&q=80",
   },
   {
     slug: "food-festival-business-model-2026",
@@ -57,7 +57,7 @@ export const articles: Article[] = [
     publishedAt: "2026-01-17",
     readTime: "13 min read",
     author: "Hospitality Advisor",
-    featuredImage: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80",
+    featuredImage: "/tacos-tequila-fest-quiero-mas-tacos.webp",
   },
   {
     slug: "hotel-ai-pricing-automation-2026",
@@ -69,7 +69,31 @@ export const articles: Article[] = [
     publishedAt: "2026-01-17",
     readTime: "11 min read",
     author: "Hospitality Advisor",
-    featuredImage: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
+    featuredImage: "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?w=800&q=80",
+  },
+  {
+    slug: "ottimate-vs-craftable-restaurant-back-office-2026",
+    title: "Ottimate vs Craftable: Choosing the Right Restaurant Back-Office Platform",
+    excerpt:
+      "Two platforms dominating restaurant back-office automation: Ottimate for AP and invoice processing, Craftable for inventory and food costing. Here's how to decide which fits your operation.",
+    content: `CUSTOM_PAGE`,
+    category: "Restaurant Technology",
+    publishedAt: "2026-01-17",
+    readTime: "10 min read",
+    author: "Hospitality Advisor",
+    featuredImage: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80",
+  },
+  {
+    slug: "cleo-pay-1099-contractor-compliance-2026",
+    title: "Cleo Pay: The All-in-One Platform for 1099 Contractor Payments and Compliance",
+    excerpt:
+      "Stop chasing W-9s and worrying about 1099 filing. Cleo Pay automates contractor onboarding, secure payments, and year-end compliance—saving hospitality operators 15+ hours weekly.",
+    content: `CUSTOM_PAGE`,
+    category: "Restaurant Technology",
+    publishedAt: "2026-01-17",
+    readTime: "8 min read",
+    author: "Hospitality Advisor",
+    featuredImage: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80",
   },
   {
     slug: "hotel-budgeting-best-practices-2024",

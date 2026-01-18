@@ -27,70 +27,60 @@ export default function DaylightShiftArticle() {
 
   return (
     <>
-      {/* Hero Section - Full Bleed */}
-      <section className="relative h-[90vh] min-h-[600px] overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/articles/day-party-crowd-skyline.jpg"
-            alt="Rooftop day party with Manhattan skyline"
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="hero-gradient absolute inset-0" />
+      {/* Article Header */}
+      <section className="pt-12 pb-8 md:pt-16 md:pb-12">
+        <div className="mx-auto max-w-3xl px-6">
+          <Link
+            href="/articles"
+            className="inline-flex items-center gap-2 text-sm text-neutral-500 hover:text-[#059669] transition-colors mb-8"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+            </svg>
+            Back to Articles
+          </Link>
+
+          <div className="flex items-center gap-3 mb-6">
+            <span className="inline-flex items-center rounded-full bg-[#3ecf8e]/10 px-4 py-1.5 text-xs font-semibold text-[#059669]">
+              Industry Trends
+            </span>
+            <span className="text-sm text-neutral-400">12 min read</span>
+          </div>
+
+          <h1 className="font-[family-name:var(--font-serif)] text-3xl sm:text-4xl md:text-5xl font-semibold text-neutral-900 leading-[1.15] tracking-tight">
+            The Daylight Shift
+          </h1>
+
+          <p className="mt-6 text-lg md:text-xl text-neutral-600 leading-relaxed">
+            How Day Parties, Breweries, and Live Music Venues Are Rewriting Hospitality Revenue in 2026
+          </p>
+
+          <div className="mt-6 flex items-center gap-4 text-sm text-neutral-400">
+            <span>Hospitality Advisor</span>
+            <span>·</span>
+            <time>January 17, 2026</time>
+          </div>
         </div>
+      </section>
 
-        <div className="relative h-full flex flex-col justify-end pb-16 md:pb-24">
-          <div className="mx-auto max-w-6xl px-6 w-full">
-            <Link
-              href="/articles"
-              className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors mb-8"
-              style={{ animation: "fade-in 0.6s ease forwards" }}
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
-              </svg>
-              Back to Articles
-            </Link>
-
-            <div
-              className="flex items-center gap-3 mb-6"
-              style={{ animation: "fade-in-up 0.6s ease forwards", animationDelay: "0.1s", opacity: 0 }}
-            >
-              <span className="inline-flex items-center rounded-full bg-[#3ecf8e] px-4 py-1.5 text-xs font-semibold text-white">
-                Industry Trends
-              </span>
-              <span className="text-sm text-white/70">12 min read</span>
-            </div>
-
-            <h1
-              className="font-[family-name:var(--font-serif)] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-white leading-[1.1] max-w-4xl"
-              style={{ animation: "fade-in-up 0.8s ease forwards", animationDelay: "0.2s", opacity: 0 }}
-            >
-              The Daylight Shift
-            </h1>
-
-            <p
-              className="mt-4 text-xl md:text-2xl text-white/80 max-w-2xl font-[family-name:var(--font-serif)]"
-              style={{ animation: "fade-in-up 0.8s ease forwards", animationDelay: "0.3s", opacity: 0 }}
-            >
-              How Day Parties, Breweries, and Live Music Venues Are Rewriting Hospitality Revenue in 2026
-            </p>
-
-            <div
-              className="mt-8 flex items-center gap-4 text-sm text-white/60"
-              style={{ animation: "fade-in-up 0.8s ease forwards", animationDelay: "0.4s", opacity: 0 }}
-            >
-              <span>Hospitality Advisor</span>
-              <span>·</span>
-              <time>January 17, 2026</time>
-            </div>
+      {/* Featured Image */}
+      <section className="pb-12 md:pb-16">
+        <div className="mx-auto max-w-4xl px-6">
+          <div className="rounded-2xl overflow-hidden shadow-xl shadow-neutral-200/50">
+            <Image
+              src="/images/articles/day-party-crowd-skyline.jpg"
+              alt="Rooftop day party with Manhattan skyline"
+              width={1200}
+              height={675}
+              className="w-full h-auto"
+              priority
+            />
           </div>
         </div>
       </section>
 
       {/* Stats Bar */}
-      <section className="bg-neutral-900 py-12 md:py-16">
+      <section className="bg-neutral-100 py-12 md:py-16 border-y border-neutral-200">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             {[
@@ -101,12 +91,12 @@ export default function DaylightShiftArticle() {
             ].map((stat, i) => (
               <div key={i} className="text-center">
                 <p
-                  className="stat-number font-[family-name:var(--font-serif)] text-3xl md:text-4xl lg:text-5xl font-semibold text-[#3ecf8e]"
+                  className="stat-number font-[family-name:var(--font-serif)] text-3xl md:text-4xl lg:text-5xl font-semibold text-[#059669]"
                   style={{ transitionDelay: `${i * 0.1}s` }}
                 >
                   {stat.value}
                 </p>
-                <p className="mt-2 text-xs md:text-sm text-neutral-400 leading-tight">{stat.label}</p>
+                <p className="mt-2 text-xs md:text-sm text-neutral-600 leading-tight">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -114,7 +104,7 @@ export default function DaylightShiftArticle() {
       </section>
 
       {/* Intro Section */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-3xl px-6">
           <p className="animate-on-scroll text-xl md:text-2xl text-neutral-600 leading-relaxed font-[family-name:var(--font-serif)]">
             The party is moving to daylight hours—and the numbers prove it. Traditional nightclubs are closing at alarming rates while daytime-focused concepts thrive. The hospitality operators capturing this moment are building revenue streams that traditional nightlife never offered.
@@ -125,7 +115,7 @@ export default function DaylightShiftArticle() {
       </section>
 
       {/* Day Party Revolution */}
-      <section className="pb-20 md:pb-28">
+      <section className="pb-12 md:pb-16">
         <div className="mx-auto max-w-6xl px-6">
           <div className="animate-on-scroll">
             <p className="text-xs font-medium tracking-wider text-[#059669] uppercase">The Movement</p>
@@ -174,15 +164,15 @@ export default function DaylightShiftArticle() {
       </section>
 
       {/* Pull Quote */}
-      <section className="py-16 md:py-20 bg-neutral-900">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-4xl px-6">
           <blockquote className="animate-on-scroll">
-            <p className="font-[family-name:var(--font-serif)] text-2xl md:text-3xl lg:text-4xl text-white leading-relaxed">
+            <p className="font-[family-name:var(--font-serif)] text-2xl md:text-3xl lg:text-4xl text-neutral-900 leading-relaxed">
               &quot;More presence, more intention, more joy. Gen Z is redefining what it means to go out, and they&apos;re turning to experiences that nourish the body and soul as much as they entertain.&quot;
             </p>
             <footer className="mt-8 flex items-center gap-4">
               <div className="w-12 h-0.5 bg-[#3ecf8e]" />
-              <cite className="text-neutral-400 not-italic">
+              <cite className="text-neutral-500 not-italic">
                 Roseli Ilano, Eventbrite Head of Community
               </cite>
             </footer>
@@ -191,7 +181,7 @@ export default function DaylightShiftArticle() {
       </section>
 
       {/* Why Daytime Works */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-3xl">
             <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">The Shift</p>
@@ -231,7 +221,7 @@ export default function DaylightShiftArticle() {
       </section>
 
       {/* Revenue Streams */}
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center max-w-2xl mx-auto">
             <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">For Operators</p>
@@ -289,7 +279,7 @@ export default function DaylightShiftArticle() {
       </section>
 
       {/* Breweries Section */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
             <div>
@@ -336,14 +326,14 @@ export default function DaylightShiftArticle() {
       </section>
 
       {/* Games Section */}
-      <section className="py-20 md:py-28 bg-neutral-900 text-white">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center max-w-2xl mx-auto">
-            <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#3ecf8e] uppercase">Revenue Multiplier</p>
-            <h2 className="animate-on-scroll mt-2 font-[family-name:var(--font-serif)] text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">
+            <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">Revenue Multiplier</p>
+            <h2 className="animate-on-scroll mt-2 font-[family-name:var(--font-serif)] text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-neutral-900">
               The Games Advantage
             </h2>
-            <p className="animate-on-scroll delay-100 mt-6 text-lg text-neutral-400">
+            <p className="animate-on-scroll delay-100 mt-6 text-lg text-neutral-600">
               Adding games isn&apos;t novelty—it&apos;s proven revenue multiplication. A 20-minute dart game equals one to two more drinks.
             </p>
           </div>
@@ -357,18 +347,18 @@ export default function DaylightShiftArticle() {
             ].map((item, i) => (
               <div
                 key={i}
-                className={`animate-on-scroll delay-${(i + 1) * 100} text-center p-6 rounded-2xl border border-neutral-800`}
+                className={`animate-on-scroll delay-${(i + 1) * 100} text-center p-6 rounded-2xl border border-neutral-200 bg-white`}
               >
-                <p className="stat-number font-[family-name:var(--font-serif)] text-4xl md:text-5xl font-semibold text-[#3ecf8e]">
+                <p className="stat-number font-[family-name:var(--font-serif)] text-4xl md:text-5xl font-semibold text-[#059669]">
                   {item.stat}
                 </p>
-                <p className="mt-3 text-sm text-neutral-400">{item.label}</p>
+                <p className="mt-3 text-sm text-neutral-600">{item.label}</p>
               </div>
             ))}
           </div>
 
           <div className="mt-16 animate-on-scroll">
-            <p className="text-neutral-300 leading-relaxed max-w-3xl mx-auto text-center">
+            <p className="text-neutral-600 leading-relaxed max-w-3xl mx-auto text-center">
               Competitive socializing formats—shuffleboard, interactive darts, axe-throwing, boutique bowling—are booming because they meet fundamental needs: group interaction, gamified fun, and Instagram-ready moments driving word-of-mouth growth.
             </p>
           </div>
@@ -376,7 +366,7 @@ export default function DaylightShiftArticle() {
       </section>
 
       {/* Outdoor Seating */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-3xl">
             <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">Strategic Asset</p>
@@ -407,7 +397,7 @@ export default function DaylightShiftArticle() {
       </section>
 
       {/* Conclusion */}
-      <section className="py-20 md:py-28 border-t border-neutral-100">
+      <section className="py-16 md:py-20 border-t border-neutral-100">
         <div className="mx-auto max-w-3xl px-6">
           <h2 className="animate-on-scroll font-[family-name:var(--font-serif)] text-3xl sm:text-4xl font-semibold tracking-tight">
             Putting It Together
@@ -433,8 +423,8 @@ export default function DaylightShiftArticle() {
             ))}
           </div>
 
-          <div className="animate-on-scroll delay-200 mt-16 p-8 bg-neutral-900 rounded-2xl text-center">
-            <p className="font-[family-name:var(--font-serif)] text-2xl md:text-3xl text-white">
+          <div className="animate-on-scroll delay-200 mt-16 p-8 bg-[#059669]/10 border border-[#059669]/20 rounded-2xl text-center">
+            <p className="font-[family-name:var(--font-serif)] text-2xl md:text-3xl text-neutral-900">
               The sun is up. The opportunity is now.
             </p>
           </div>
@@ -472,7 +462,7 @@ export default function DaylightShiftArticle() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <h2 className="font-[family-name:var(--font-serif)] text-2xl sm:text-3xl font-semibold tracking-tight">
             Want more hospitality finance insights?

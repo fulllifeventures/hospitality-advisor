@@ -27,70 +27,60 @@ export default function HotelAIPricingArticle() {
 
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative h-[85vh] min-h-[600px] overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80"
-            alt="Modern hotel lobby with technology"
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="hero-gradient absolute inset-0" />
+      {/* Article Header */}
+      <section className="pt-12 pb-8 md:pt-16 md:pb-12">
+        <div className="mx-auto max-w-3xl px-6">
+          <Link
+            href="/articles"
+            className="inline-flex items-center gap-2 text-sm text-neutral-500 hover:text-[#059669] transition-colors mb-8"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+            </svg>
+            Back to Articles
+          </Link>
+
+          <div className="flex items-center gap-3 mb-6">
+            <span className="inline-flex items-center rounded-full bg-[#3ecf8e]/10 px-4 py-1.5 text-xs font-semibold text-[#059669]">
+              Hotel Technology
+            </span>
+            <span className="text-sm text-neutral-400">11 min read</span>
+          </div>
+
+          <h1 className="font-[family-name:var(--font-serif)] text-3xl sm:text-4xl md:text-5xl font-semibold text-neutral-900 leading-[1.15] tracking-tight">
+            The AI Revenue Revolution
+          </h1>
+
+          <p className="mt-6 text-lg md:text-xl text-neutral-600 leading-relaxed">
+            How Automated Pricing Intelligence Is Transforming Hotel Revenue Management in 2026
+          </p>
+
+          <div className="mt-6 flex items-center gap-4 text-sm text-neutral-400">
+            <span>Hospitality Advisor</span>
+            <span>·</span>
+            <time>January 17, 2026</time>
+          </div>
         </div>
+      </section>
 
-        <div className="relative h-full flex flex-col justify-end pb-16 md:pb-24">
-          <div className="mx-auto max-w-6xl px-6 w-full">
-            <Link
-              href="/articles"
-              className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors mb-8"
-              style={{ animation: "fade-in 0.6s ease forwards" }}
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
-              </svg>
-              Back to Articles
-            </Link>
-
-            <div
-              className="flex items-center gap-3 mb-6"
-              style={{ animation: "fade-in-up 0.6s ease forwards", animationDelay: "0.1s", opacity: 0 }}
-            >
-              <span className="inline-flex items-center rounded-full bg-[#3ecf8e] px-4 py-1.5 text-xs font-semibold text-white">
-                Hotel Technology
-              </span>
-              <span className="text-sm text-white/70">11 min read</span>
-            </div>
-
-            <h1
-              className="font-[family-name:var(--font-serif)] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-white leading-[1.1] max-w-4xl"
-              style={{ animation: "fade-in-up 0.8s ease forwards", animationDelay: "0.2s", opacity: 0 }}
-            >
-              The AI Revenue Revolution
-            </h1>
-
-            <p
-              className="mt-4 text-xl md:text-2xl text-white/80 max-w-2xl font-[family-name:var(--font-serif)]"
-              style={{ animation: "fade-in-up 0.8s ease forwards", animationDelay: "0.3s", opacity: 0 }}
-            >
-              How Automated Pricing Intelligence Is Transforming Hotel Revenue Management in 2026
-            </p>
-
-            <div
-              className="mt-8 flex items-center gap-4 text-sm text-white/60"
-              style={{ animation: "fade-in-up 0.8s ease forwards", animationDelay: "0.4s", opacity: 0 }}
-            >
-              <span>Hospitality Advisor</span>
-              <span>·</span>
-              <time>January 17, 2026</time>
-            </div>
+      {/* Featured Image */}
+      <section className="pb-12 md:pb-16">
+        <div className="mx-auto max-w-4xl px-6">
+          <div className="rounded-2xl overflow-hidden shadow-xl shadow-neutral-200/50">
+            <Image
+              src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80"
+              alt="Modern hotel lobby with technology"
+              width={1200}
+              height={675}
+              className="w-full h-auto"
+              priority
+            />
           </div>
         </div>
       </section>
 
       {/* Stats Bar */}
-      <section className="bg-neutral-900 py-12 md:py-16">
+      <section className="bg-neutral-100 py-12 md:py-16 border-y border-neutral-200">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             {[
@@ -101,12 +91,12 @@ export default function HotelAIPricingArticle() {
             ].map((stat, i) => (
               <div key={i} className="text-center">
                 <p
-                  className="stat-number font-[family-name:var(--font-serif)] text-3xl md:text-4xl lg:text-5xl font-semibold text-[#3ecf8e]"
+                  className="stat-number font-[family-name:var(--font-serif)] text-3xl md:text-4xl lg:text-5xl font-semibold text-[#059669]"
                   style={{ transitionDelay: `${i * 0.1}s` }}
                 >
                   {stat.value}
                 </p>
-                <p className="mt-2 text-xs md:text-sm text-neutral-400 leading-tight">{stat.label}</p>
+                <p className="mt-2 text-xs md:text-sm text-neutral-600 leading-tight">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -114,7 +104,7 @@ export default function HotelAIPricingArticle() {
       </section>
 
       {/* Intro Section */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-3xl px-6">
           <p className="animate-on-scroll text-xl md:text-2xl text-neutral-600 leading-relaxed font-[family-name:var(--font-serif)]">
             Hotels are entering a new era of revenue management—one defined not by dashboards and manual overrides, but by adaptive systems that learn in real time. If 2025 was the year of BI dashboards, 2026 is the year pricing moves from reporting to prediction.
@@ -124,7 +114,7 @@ export default function HotelAIPricingArticle() {
       </section>
 
       {/* The Shift */}
-      <section className="pb-20 md:pb-28">
+      <section className="pb-12 md:pb-16">
         <div className="mx-auto max-w-6xl px-6">
           <div className="animate-on-scroll">
             <p className="text-xs font-medium tracking-wider text-[#059669] uppercase">The Transformation</p>
@@ -160,7 +150,7 @@ export default function HotelAIPricingArticle() {
       </section>
 
       {/* Diamo Feature */}
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
             <div className="order-2 md:order-1">
@@ -187,7 +177,9 @@ export default function HotelAIPricingArticle() {
                     "Live in one week, results visible in 6 weeks",
                   ].map((feature, i) => (
                     <div key={i} className="flex items-start gap-2">
-                      <span className="text-[#3ecf8e] mt-1">✓</span>
+                      <svg className="w-4 h-4 text-[#3ecf8e] mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      </svg>
                       <span className="text-sm text-neutral-600">{feature}</span>
                     </div>
                   ))}
@@ -221,7 +213,7 @@ export default function HotelAIPricingArticle() {
       </section>
 
       {/* Invisible Hospitality */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-3xl">
             <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">Industry Movement</p>
@@ -263,8 +255,8 @@ export default function HotelAIPricingArticle() {
           </div>
 
           <div className="mt-16 animate-on-scroll">
-            <div className="bg-neutral-900 rounded-2xl p-8 md:p-12 text-white">
-              <p className="text-lg text-neutral-300 leading-relaxed max-w-3xl">
+            <div className="bg-neutral-50 border border-neutral-200 rounded-2xl p-8 md:p-12">
+              <p className="text-lg text-neutral-700 leading-relaxed max-w-3xl">
                 &quot;We use advanced technology so our staff can serve you as if technology doesn&apos;t exist.&quot; This is the positioning for 2026&apos;s most sophisticated properties—hiding complexity to deliver seamless experiences.
               </p>
               <p className="mt-4 text-sm text-neutral-500">— 2026 Hospitality Trend Prediction</p>
@@ -291,7 +283,7 @@ export default function HotelAIPricingArticle() {
       </section>
 
       {/* How AI Pricing Works */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center max-w-2xl mx-auto">
             <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">The Technology</p>
@@ -308,39 +300,65 @@ export default function HotelAIPricingArticle() {
               {
                 title: "Real-Time Competitor Analysis",
                 desc: "AI systems continuously monitor competitor rates across all channels, adjusting your pricing based on market positioning—not just once daily, but hourly.",
-                icon: "📊",
+                icon: (
+                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                  </svg>
+                ),
               },
               {
                 title: "Demand Forecasting",
                 desc: "Machine learning models incorporate far more variables than legacy systems, detecting anomalies and predicting demand patterns before they distort projections.",
-                icon: "📈",
+                icon: (
+                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </svg>
+                ),
               },
               {
                 title: "Automated A/B Testing",
                 desc: "AI-enabled platforms run automated tests on cancellation policies, length-of-stay restrictions, rate fences, and direct-channel incentives.",
-                icon: "🔬",
+                icon: (
+                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                  </svg>
+                ),
               },
               {
                 title: "Displacement Analysis",
                 desc: "Hotels are seeing 19% increases in group revenue through more accurate displacement decisions—AI helps determine when to accept group business vs. holding for transient.",
-                icon: "⚖️",
+                icon: (
+                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+                  </svg>
+                ),
               },
               {
                 title: "Historical Pattern Recognition",
                 desc: "Systems leverage your property&apos;s PMS data to understand booking patterns, seasonality, and guest behavior unique to your hotel.",
-                icon: "🔍",
+                icon: (
+                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                ),
               },
               {
                 title: "Collaborative Learning",
                 desc: "The next generation of AI learns from real operator decisions and adapts over time—pricing systems that get smarter the more you use them.",
-                icon: "🤖",
+                icon: (
+                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                ),
               },
             ].map((item, i) => (
               <div
                 key={i}
                 className={`animate-on-scroll delay-${(i % 2 + 1) * 100} border border-neutral-200 rounded-2xl p-6 hover-lift`}
               >
-                <span className="text-3xl">{item.icon}</span>
+                <div className="w-12 h-12 rounded-xl bg-[#3ecf8e]/10 flex items-center justify-center text-[#059669]">
+                  {item.icon}
+                </div>
                 <h3 className="mt-4 font-[family-name:var(--font-serif)] text-xl font-semibold">{item.title}</h3>
                 <p className="mt-3 text-neutral-600 leading-relaxed">{item.desc}</p>
               </div>
@@ -350,24 +368,24 @@ export default function HotelAIPricingArticle() {
       </section>
 
       {/* Human + AI */}
-      <section className="py-20 md:py-28 bg-neutral-900 text-white">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
             <div>
-              <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#3ecf8e] uppercase">The Balance</p>
-              <h2 className="animate-on-scroll mt-2 font-[family-name:var(--font-serif)] text-3xl sm:text-4xl font-semibold tracking-tight">
+              <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">The Balance</p>
+              <h2 className="animate-on-scroll mt-2 font-[family-name:var(--font-serif)] text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-900">
                 Human + AI: The Winning Combination
               </h2>
-              <p className="animate-on-scroll delay-100 mt-6 text-neutral-300 leading-relaxed">
-                The future of AI hotel pricing is not about removing human judgment—it&apos;s about making that judgment easier to execute consistently. A study in the International Journal of Hospitality Management found that human revenue managers <strong className="text-white">outperformed AI systems by 12%</strong> in scenarios involving complex market dynamics and unexpected events.
+              <p className="animate-on-scroll delay-100 mt-6 text-neutral-600 leading-relaxed">
+                The future of AI hotel pricing is not about removing human judgment—it&apos;s about making that judgment easier to execute consistently. A study in the International Journal of Hospitality Management found that human revenue managers <strong className="text-neutral-900">outperformed AI systems by 12%</strong> in scenarios involving complex market dynamics and unexpected events.
               </p>
-              <p className="animate-on-scroll delay-200 mt-4 text-neutral-300 leading-relaxed">
-                Gartner predicts that in 2025, organizations blending human expertise with AI will see a <strong className="text-white">25% increase in operational efficiency</strong> and customer satisfaction compared to those relying solely on either humans or AI.
+              <p className="animate-on-scroll delay-200 mt-4 text-neutral-600 leading-relaxed">
+                Gartner predicts that in 2025, organizations blending human expertise with AI will see a <strong className="text-neutral-900">25% increase in operational efficiency</strong> and customer satisfaction compared to those relying solely on either humans or AI.
               </p>
 
-              <div className="animate-on-scroll delay-300 mt-8 p-6 bg-neutral-800 rounded-xl">
-                <p className="text-sm text-neutral-300">
-                  <strong className="text-[#3ecf8e]">The key insight:</strong> AI handles the routine decisions at scale. Humans focus on strategy, exceptions, and the nuanced situations where experience matters most.
+              <div className="animate-on-scroll delay-300 mt-8 p-6 bg-white border border-neutral-200 rounded-xl">
+                <p className="text-sm text-neutral-600">
+                  <strong className="text-[#059669]">The key insight:</strong> AI handles the routine decisions at scale. Humans focus on strategy, exceptions, and the nuanced situations where experience matters most.
                 </p>
               </div>
             </div>
@@ -386,7 +404,7 @@ export default function HotelAIPricingArticle() {
       </section>
 
       {/* Platform Comparison */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-3xl">
             <p className="animate-on-scroll text-xs font-medium tracking-wider text-[#059669] uppercase">Market Landscape</p>
@@ -452,7 +470,7 @@ export default function HotelAIPricingArticle() {
       </section>
 
       {/* Action Items */}
-      <section className="py-20 md:py-28 border-t border-neutral-100">
+      <section className="py-16 md:py-20 border-t border-neutral-100">
         <div className="mx-auto max-w-3xl px-6">
           <h2 className="animate-on-scroll font-[family-name:var(--font-serif)] text-3xl sm:text-4xl font-semibold tracking-tight">
             Getting Started with AI Pricing
@@ -478,8 +496,8 @@ export default function HotelAIPricingArticle() {
             ))}
           </div>
 
-          <div className="animate-on-scroll delay-200 mt-16 p-8 bg-neutral-900 rounded-2xl text-center">
-            <p className="font-[family-name:var(--font-serif)] text-2xl md:text-3xl text-white">
+          <div className="animate-on-scroll delay-200 mt-16 p-8 bg-[#059669]/10 border border-[#059669]/20 rounded-2xl text-center">
+            <p className="font-[family-name:var(--font-serif)] text-2xl md:text-3xl text-neutral-900">
               2026 is the year pricing moves<br />from reporting to prediction.
             </p>
           </div>
@@ -530,7 +548,7 @@ export default function HotelAIPricingArticle() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 md:py-28 bg-neutral-50">
+      <section className="py-16 md:py-20 bg-neutral-50">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <h2 className="font-[family-name:var(--font-serif)] text-2xl sm:text-3xl font-semibold tracking-tight">
             Ready to automate your revenue strategy?

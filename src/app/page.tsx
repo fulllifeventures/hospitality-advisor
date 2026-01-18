@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getRecentArticles } from "@/data/articles";
 
 export default function Home() {
-  const recentArticles = getRecentArticles(4);
+  const recentArticles = getRecentArticles(7);
 
   return (
     <>
@@ -71,7 +71,7 @@ export default function Home() {
       </section>
 
       {/* Stats Section */}
-      <section className="border-b border-[#e5e5e5]">
+      <section className="border-b border-[#e5e5e5] bg-[#F5F0E8]">
         <div className="mx-auto max-w-[72rem] px-6 py-16">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-16">
             <div>
@@ -107,7 +107,7 @@ export default function Home() {
         <div className="mx-auto max-w-[72rem] px-6">
           <div className="flex items-end justify-between mb-12">
             <div>
-              <p className="text-xs font-medium tracking-[0.05em] text-[#a3a3a3] uppercase">
+              <p className="text-xs font-medium tracking-[0.05em] text-[#059669] uppercase">
                 Latest Insights
               </p>
               <h2 className="mt-2 font-[family-name:var(--font-serif)] text-3xl sm:text-4xl font-semibold tracking-[-0.02em]">
@@ -130,7 +130,7 @@ export default function Home() {
             {recentArticles.map((article, index) => (
               <article
                 key={article.slug}
-                className={`group relative overflow-hidden rounded-2xl ${
+                className={`group relative overflow-hidden rounded-2xl border border-transparent hover:border-[#3ecf8e]/30 transition-all duration-300 ${
                   index === 0 ? 'md:col-span-2 md:row-span-2' : ''
                 }`}
               >
@@ -145,13 +145,13 @@ export default function Home() {
                       />
                     )}
                     {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/20" />
                   </div>
 
                   {/* Content */}
                   <div className="relative h-full flex flex-col justify-end p-6 md:p-8">
                     <div className="flex items-center gap-3 mb-3">
-                      <span className="inline-flex items-center rounded-full bg-white/20 backdrop-blur-sm px-3 py-1 text-xs font-medium text-white">
+                      <span className="inline-flex items-center rounded-full bg-[#3ecf8e]/20 backdrop-blur-sm px-3 py-1 text-xs font-medium text-[#3ecf8e]">
                         {article.category}
                       </span>
                       <span className="text-xs text-white/70">
@@ -168,7 +168,7 @@ export default function Home() {
                         {article.excerpt}
                       </p>
                     )}
-                    <div className="mt-4 flex items-center gap-2 text-sm font-medium text-white group-hover:text-[#3ecf8e] transition-colors">
+                    <div className="mt-4 flex items-center gap-2 text-sm font-medium text-[#3ecf8e] group-hover:text-white transition-colors">
                       <span>Read article</span>
                       <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -241,7 +241,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-24 border-t border-[#e5e5e5]">
+      <section className="py-24 border-t border-[#e5e5e5] bg-[#F5F0E8]">
         <div className="mx-auto max-w-[72rem] px-6">
           <div className="text-center mb-16">
             <p className="text-xs font-medium tracking-[0.05em] text-[#a3a3a3] uppercase">
@@ -301,7 +301,7 @@ export default function Home() {
       </section>
 
       {/* Resources Section */}
-      <section className="py-24 border-t border-[#e5e5e5] bg-[#fafafa]">
+      <section className="py-24 border-t border-[#e5e5e5]">
         <div className="mx-auto max-w-[72rem] px-6">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
             <div>
