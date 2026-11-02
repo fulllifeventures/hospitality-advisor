@@ -12,6 +12,42 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: "sevenrooms-vs-opentable-vs-resy-2026",
+    title: "SevenRooms vs OpenTable vs Resy: Choosing the Right Reservation Platform",
+    excerpt:
+      "OpenTable has the network. Resy has flat-rate pricing. SevenRooms owns your guest data. Here's how to choose the right reservation platform for your restaurant in 2026.",
+    content: `CUSTOM_PAGE`,
+    category: "Restaurant Technology",
+    publishedAt: "2026-01-18",
+    readTime: "12 min read",
+    author: "Hospitality Advisor",
+    featuredImage: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80",
+  },
+  {
+    slug: "7shifts-vs-hotschedules-restaurant-scheduling-2026",
+    title: "7shifts vs HotSchedules: The Best Restaurant Scheduling Software for 2026",
+    excerpt:
+      "Labor is your biggest controllable cost. 7shifts offers simplicity and transparent pricing. HotSchedules powers enterprise operations. Here's how to decide.",
+    content: `CUSTOM_PAGE`,
+    category: "Restaurant Technology",
+    publishedAt: "2026-01-18",
+    readTime: "10 min read",
+    author: "Hospitality Advisor",
+    featuredImage: "https://images.unsplash.com/photo-1556745757-8d76bdb6984b?w=800&q=80",
+  },
+  {
+    slug: "day-party-revolution-brooklyn-rooftop-nightlife",
+    title: "The Day Party Revolution: How Brooklyn's Rooftop Scene Is Reshaping Nightlife",
+    excerpt:
+      "From Williamsburg rooftops to Chicago's house music institutions, day parties are redefining nightlife. Here's what's driving the shift and what it means for operators.",
+    content: `CUSTOM_PAGE`,
+    category: "Industry Trends",
+    publishedAt: "2026-01-18",
+    readTime: "9 min read",
+    author: "Hospitality Advisor",
+    featuredImage: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&q=80",
+  },
+  {
     slug: "daylight-shift-hospitality-revenue-2026",
     title: "The Daylight Shift: How Day Parties Are Rewriting Hospitality Revenue",
     excerpt:
