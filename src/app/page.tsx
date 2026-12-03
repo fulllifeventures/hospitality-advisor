@@ -240,66 +240,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-24 border-t border-[#e5e5e5]">
-        <div className="mx-auto max-w-[72rem] px-6">
-          <div className="text-center mb-16">
-            <p className="text-xs font-medium tracking-[0.05em] text-[#a3a3a3] uppercase">
-              Trusted by Industry Leaders
-            </p>
-            <h2 className="mt-2 font-[family-name:var(--font-serif)] text-3xl sm:text-4xl font-semibold tracking-[-0.02em]">
-              What professionals say
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                quote: "The budgeting frameworks have transformed how we approach annual planning. Our forecasting accuracy improved by 23% in the first quarter.",
-                author: "Sarah Chen",
-                role: "Director of Finance",
-                company: "Meridian Hotels Group",
-              },
-              {
-                quote: "Finally, financial content written by people who understand hospitality. The revenue management strategies are practical and immediately actionable.",
-                author: "Marcus Williams",
-                role: "General Manager",
-                company: "The Wellington Resort",
-              },
-              {
-                quote: "Essential reading for anyone serious about hospitality finance. The KPI benchmarks alone have helped us identify significant cost savings.",
-                author: "Elena Rodriguez",
-                role: "CFO",
-                company: "Coastal Dining Collective",
-              },
-            ].map((testimonial, index) => (
-              <div
-                key={index}
-                className="relative rounded-2xl border border-[#e5e5e5] p-8 hover:border-[#3ecf8e]/50 transition-colors"
-              >
-                <svg className="w-10 h-10 text-[#3ecf8e]/20 mb-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                </svg>
-                <p className="text-[#525252] leading-relaxed mb-6">
-                  {testimonial.quote}
-                </p>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#3ecf8e]/10 flex items-center justify-center">
-                    <span className="text-sm font-semibold text-[#059669]">
-                      {testimonial.author.split(' ').map(n => n[0]).join('')}
-                    </span>
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-[#171717]">{testimonial.author}</p>
-                    <p className="text-xs text-[#737373]">{testimonial.role}, {testimonial.company}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Resources Section */}
       <section className="py-24 border-t border-[#e5e5e5] bg-[#fafafa]">
         <div className="mx-auto max-w-[72rem] px-6">
